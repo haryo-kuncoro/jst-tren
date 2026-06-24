@@ -142,10 +142,28 @@ $data = json_decode(
 
                 data: {
                     labels: [],
-                    datasets: [{
-                        label: 'Loss',
-                        data: []
-                    }]
+                    datasets: [
+                        {
+                            label: 'Loss',
+                            data: [],
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Turun',
+                            data: [],
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Stabil',
+                            data: [],
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Naik',
+                            data: [],
+                            borderWidth: 1
+                        }
+                    ]
                 },
 
                 options: {
@@ -169,9 +187,16 @@ $data = json_decode(
                         );
 
                     chart.data.datasets[0].data =
-                        data.map(
-                            x => x.loss
-                        );
+                        data.map(x => x.loss);
+
+                    chart.data.datasets[1].data =
+                        data.map(x => x.turun);
+
+                    chart.data.datasets[2].data =
+                        data.map(x => x.stabil);
+
+                    chart.data.datasets[3].data =
+                        data.map(x => x.naik);
 
                     chart.update();
 

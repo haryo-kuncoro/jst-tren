@@ -65,6 +65,7 @@ progress(1, "Membaca Dataset")
 write_log("=" * 60)
 write_log("ANALISIS TREN PENJUALAN MENGGUNAKAN")
 write_log("ARTIFICIAL NEURAL NETWORK BACKPROPAGATION")
+write_log("Tanggal proses : " + time.strftime("%d-%m-%Y %H:%M:%S"))
 write_log("=" * 60)
 write_log("")
 
@@ -328,6 +329,21 @@ X_train, X_test, y_train, y_test = train_test_split(
 write_log("")
 write_log(f"Training Data : {len(X_train)}")
 write_log(f"Testing Data  : {len(X_test)}")
+write_log("")
+write_log("X_train :")
+write_log(f"{X_train}")
+    
+write_log("")
+write_log("y_train :")
+write_log(f"{y_train}")
+
+write_log("")
+write_log("X_test :")
+write_log(f"{X_test}")
+
+write_log("")
+write_log("y_test :")
+write_log(f"{y_test}")
 
 # ==========================================
 # ANN
@@ -344,6 +360,12 @@ write_log("Input Layer    : 3 Neuron")
 write_log("Hidden Layer 1 : 16 Neuron")
 write_log("Hidden Layer 2 : 8 Neuron")
 write_log("Output Layer   : 3 Neuron")
+write_log("Jumlah Epoch   : 1000")
+
+write_log("")
+write_log("Fungsi Aktivasi : ReLU")
+write_log("ReLU adalah fungsi aktivasi yang mengubah semua nilai negatif menjadi 0 dan membiarkan nilai positif tetap sama.")
+write_log("Rumus ReLU : f(x) = max(0, x)")
 
 # ==========================================
 # TRAINING
@@ -353,6 +375,7 @@ write_log("")
 write_log("=" * 60)
 write_log("TRAINING DIMULAI")
 write_log("=" * 60)
+write_log("")
 
 loss_history = []
 
@@ -367,17 +390,22 @@ model = MLPClassifier(
 total_epoch = 1000
 
 for epoch in range(1, total_epoch + 1):
-
+    
     model.fit(
         X_train,
         y_train
     )
 
+    proba = model.predict_proba(X_train)
+
     loss = float(model.loss_)
 
     loss_history.append({
         "epoch": epoch,
-        "loss": round(loss, 6)
+        "loss": round(loss, 6),
+        "turun": round(np.mean(proba[:,0]), 4),
+        "stabil": round(np.mean(proba[:,1]), 4),
+        "naik": round(np.mean(proba[:,2]), 4)
     })
 
     # update grafik realtime
@@ -410,7 +438,11 @@ for epoch in range(1, total_epoch + 1):
     if epoch <= 20 or epoch % 25 == 0:
 
         write_log(
-            f"Epoch {epoch:4d} | Loss = {loss:.6f}"
+            f"Epoch {epoch:4d}"
+            f" | Loss={loss:.6f}"
+            f" | Turun={round(np.mean(proba[:,0]), 4):.4f}"
+            f" | Stabil={round(np.mean(proba[:,1]), 4):.4f}"
+            f" | Naik={round(np.mean(proba[:,2]), 4):.4f}"
         )
 
 # ==========================================
@@ -522,7 +554,7 @@ hasil = {
         df["pendapatan"]
         .tolist(),
 
-    "loss":
+    "loss_akhir":
         loss_history[-1]["loss"]
 }
 

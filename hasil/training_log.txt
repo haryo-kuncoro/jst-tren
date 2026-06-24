@@ -1,6 +1,7 @@
 ============================================================
 ANALISIS TREN PENJUALAN MENGGUNAKAN
 ARTIFICIAL NEURAL NETWORK BACKPROPAGATION
+Tanggal proses : 24-06-2026 10:47:38
 ============================================================
 
 Jumlah Data : 36
@@ -157,6 +158,86 @@ DATA YANG MASUK KE ANN
 Training Data : 28
 Testing Data  : 7
 
+X_train :
+[[0.62184874 0.25776945 0.24698345]
+ [0.58403361 0.         0.01405461]
+ [0.40336134 0.58058222 0.42215058]
+ [0.57983193 0.82805744 0.72463268]
+ [0.57352941 0.98945602 0.85822604]
+ [0.39915966 0.34603137 0.24791231]
+ [0.54831933 0.15744166 0.14194455]
+ [0.86764706 0.20026536 0.25661494]
+ [0.99159664 0.02538828 0.08725119]
+ [0.94957983 0.6904394  0.82308688]
+ [0.53361345 0.77173964 0.64659726]
+ [0.03781513 0.65103411 0.26984767]
+ [0.10294118 0.91818466 0.44751425]
+ [0.77731092 0.67185671 0.70366555]
+ [0.67016807 0.53743854 0.51845134]
+ [0.21848739 0.17231718 0.07934368]
+ [0.35714286 0.64896589 0.44677184]
+ [0.22268908 0.09269492 0.0315964 ]
+ [0.29621849 0.63295091 0.40221522]
+ [0.11554622 0.87898228 0.43581007]
+ [0.         0.10757824 0.        ]
+ [0.31512605 0.13392648 0.07539576]
+ [0.37815126 0.54587528 0.38433507]
+ [0.22689076 0.92356201 0.54296008]
+ [0.45378151 0.85829236 0.66211329]
+ [0.60294118 0.53135097 0.48085423]
+ [0.20378151 0.24004527 0.11653978]
+ [0.90756303 0.12488878 0.18466033]]
+
+y_train :
+12    0.0
+8     2.0
+16    0.0
+9     0.0
+33    0.0
+0     2.0
+4     2.0
+17    0.0
+27    2.0
+5     0.0
+11    0.0
+1     2.0
+2     2.0
+32    2.0
+3     0.0
+30    0.0
+23    0.0
+31    2.0
+10    2.0
+22    1.0
+18    2.0
+25    2.0
+6     2.0
+20    0.0
+34    0.0
+7     0.0
+14    2.0
+28    0.0
+Name: target, dtype: float64
+
+X_test :
+[[0.7394958  1.         1.        ]
+ [0.14705882 0.18215094 0.06859159]
+ [0.05252101 0.14827129 0.0297012 ]
+ [1.         0.12019824 0.19727074]
+ [0.74789916 0.25612269 0.28150882]
+ [0.18277311 0.31995629 0.15744947]
+ [0.41806723 0.21931632 0.15985509]]
+
+y_test :
+26    0.0
+13    2.0
+24    2.0
+21    2.0
+15    2.0
+29    0.0
+19    2.0
+Name: target, dtype: float64
+
 ============================================================
 ARSITEKTUR NEURAL NETWORK
 ============================================================
@@ -164,70 +245,76 @@ Input Layer    : 3 Neuron
 Hidden Layer 1 : 16 Neuron
 Hidden Layer 2 : 8 Neuron
 Output Layer   : 3 Neuron
+Jumlah Epoch   : 1000
+
+Fungsi Aktivasi : ReLU
+ReLU adalah fungsi aktivasi yang mengubah semua nilai negatif menjadi 0 dan membiarkan nilai positif tetap sama.
+Rumus ReLU : f(x) = max(0, x)
 
 ============================================================
 TRAINING DIMULAI
 ============================================================
-Epoch    1 | Loss = 0.877050
-Epoch    2 | Loss = 0.874304
-Epoch    3 | Loss = 0.871590
-Epoch    4 | Loss = 0.868907
-Epoch    5 | Loss = 0.866259
-Epoch    6 | Loss = 0.863617
-Epoch    7 | Loss = 0.861003
-Epoch    8 | Loss = 0.858403
-Epoch    9 | Loss = 0.855822
-Epoch   10 | Loss = 0.853262
-Epoch   11 | Loss = 0.850733
-Epoch   12 | Loss = 0.848251
-Epoch   13 | Loss = 0.845789
-Epoch   14 | Loss = 0.843326
-Epoch   15 | Loss = 0.840872
-Epoch   16 | Loss = 0.838411
-Epoch   17 | Loss = 0.835957
-Epoch   18 | Loss = 0.833522
-Epoch   19 | Loss = 0.831106
-Epoch   20 | Loss = 0.828701
-Epoch   25 | Loss = 0.816918
-Epoch   50 | Loss = 0.761731
-Epoch   75 | Loss = 0.716060
-Epoch  100 | Loss = 0.679998
-Epoch  125 | Loss = 0.653418
-Epoch  150 | Loss = 0.632784
-Epoch  175 | Loss = 0.616653
-Epoch  200 | Loss = 0.604040
-Epoch  225 | Loss = 0.592535
-Epoch  250 | Loss = 0.581563
-Epoch  275 | Loss = 0.574036
-Epoch  300 | Loss = 0.566454
-Epoch  325 | Loss = 0.558888
-Epoch  350 | Loss = 0.550919
-Epoch  375 | Loss = 0.542834
-Epoch  400 | Loss = 0.534214
-Epoch  425 | Loss = 0.525615
-Epoch  450 | Loss = 0.518441
-Epoch  475 | Loss = 0.511476
-Epoch  500 | Loss = 0.504791
-Epoch  525 | Loss = 0.497935
-Epoch  550 | Loss = 0.492007
-Epoch  575 | Loss = 0.486456
-Epoch  600 | Loss = 0.481051
-Epoch  625 | Loss = 0.476212
-Epoch  650 | Loss = 0.471524
-Epoch  675 | Loss = 0.467209
-Epoch  700 | Loss = 0.463479
-Epoch  725 | Loss = 0.459307
-Epoch  750 | Loss = 0.455178
-Epoch  775 | Loss = 0.451328
-Epoch  800 | Loss = 0.446351
-Epoch  825 | Loss = 0.442413
-Epoch  850 | Loss = 0.438990
-Epoch  875 | Loss = 0.436031
-Epoch  900 | Loss = 0.432490
-Epoch  925 | Loss = 0.430089
-Epoch  950 | Loss = 0.426745
-Epoch  975 | Loss = 0.424676
-Epoch 1000 | Loss = 0.421448
+
+Epoch    1 | Loss=0.877050 | Turun=0.4742 | Stabil=0.1426 | Naik=0.3832
+Epoch    2 | Loss=0.874304 | Turun=0.4749 | Stabil=0.1408 | Naik=0.3843
+Epoch    3 | Loss=0.871590 | Turun=0.4756 | Stabil=0.1391 | Naik=0.3852
+Epoch    4 | Loss=0.868907 | Turun=0.4765 | Stabil=0.1375 | Naik=0.3860
+Epoch    5 | Loss=0.866259 | Turun=0.4771 | Stabil=0.1358 | Naik=0.3871
+Epoch    6 | Loss=0.863617 | Turun=0.4777 | Stabil=0.1341 | Naik=0.3882
+Epoch    7 | Loss=0.861003 | Turun=0.4782 | Stabil=0.1325 | Naik=0.3893
+Epoch    8 | Loss=0.858403 | Turun=0.4788 | Stabil=0.1308 | Naik=0.3904
+Epoch    9 | Loss=0.855822 | Turun=0.4794 | Stabil=0.1292 | Naik=0.3914
+Epoch   10 | Loss=0.853262 | Turun=0.4799 | Stabil=0.1276 | Naik=0.3925
+Epoch   11 | Loss=0.850733 | Turun=0.4805 | Stabil=0.1260 | Naik=0.3936
+Epoch   12 | Loss=0.848251 | Turun=0.4810 | Stabil=0.1245 | Naik=0.3945
+Epoch   13 | Loss=0.845789 | Turun=0.4816 | Stabil=0.1230 | Naik=0.3954
+Epoch   14 | Loss=0.843326 | Turun=0.4821 | Stabil=0.1215 | Naik=0.3963
+Epoch   15 | Loss=0.840872 | Turun=0.4827 | Stabil=0.1201 | Naik=0.3972
+Epoch   16 | Loss=0.838411 | Turun=0.4832 | Stabil=0.1187 | Naik=0.3981
+Epoch   17 | Loss=0.835957 | Turun=0.4838 | Stabil=0.1172 | Naik=0.3990
+Epoch   18 | Loss=0.833522 | Turun=0.4843 | Stabil=0.1158 | Naik=0.3999
+Epoch   19 | Loss=0.831106 | Turun=0.4849 | Stabil=0.1145 | Naik=0.4006
+Epoch   20 | Loss=0.828701 | Turun=0.4855 | Stabil=0.1131 | Naik=0.4014
+Epoch   25 | Loss=0.816918 | Turun=0.4888 | Stabil=0.1066 | Naik=0.4047
+Epoch   50 | Loss=0.761731 | Turun=0.5029 | Stabil=0.0785 | Naik=0.4186
+Epoch   75 | Loss=0.716060 | Turun=0.5106 | Stabil=0.0577 | Naik=0.4316
+Epoch  100 | Loss=0.679998 | Turun=0.5145 | Stabil=0.0421 | Naik=0.4434
+Epoch  125 | Loss=0.653418 | Turun=0.5142 | Stabil=0.0340 | Naik=0.4518
+Epoch  150 | Loss=0.632784 | Turun=0.5113 | Stabil=0.0332 | Naik=0.4554
+Epoch  175 | Loss=0.616653 | Turun=0.5069 | Stabil=0.0337 | Naik=0.4594
+Epoch  200 | Loss=0.604040 | Turun=0.5052 | Stabil=0.0344 | Naik=0.4604
+Epoch  225 | Loss=0.592535 | Turun=0.5028 | Stabil=0.0338 | Naik=0.4634
+Epoch  250 | Loss=0.581563 | Turun=0.5011 | Stabil=0.0347 | Naik=0.4642
+Epoch  275 | Loss=0.574036 | Turun=0.4989 | Stabil=0.0337 | Naik=0.4674
+Epoch  300 | Loss=0.566454 | Turun=0.4982 | Stabil=0.0341 | Naik=0.4677
+Epoch  325 | Loss=0.558888 | Turun=0.5010 | Stabil=0.0343 | Naik=0.4647
+Epoch  350 | Loss=0.550919 | Turun=0.4988 | Stabil=0.0349 | Naik=0.4663
+Epoch  375 | Loss=0.542834 | Turun=0.5015 | Stabil=0.0353 | Naik=0.4631
+Epoch  400 | Loss=0.534214 | Turun=0.5002 | Stabil=0.0358 | Naik=0.4640
+Epoch  425 | Loss=0.525615 | Turun=0.4957 | Stabil=0.0365 | Naik=0.4678
+Epoch  450 | Loss=0.518441 | Turun=0.5000 | Stabil=0.0355 | Naik=0.4645
+Epoch  475 | Loss=0.511476 | Turun=0.4976 | Stabil=0.0355 | Naik=0.4668
+Epoch  500 | Loss=0.504791 | Turun=0.4985 | Stabil=0.0353 | Naik=0.4661
+Epoch  525 | Loss=0.497935 | Turun=0.5004 | Stabil=0.0355 | Naik=0.4641
+Epoch  550 | Loss=0.492007 | Turun=0.4954 | Stabil=0.0360 | Naik=0.4686
+Epoch  575 | Loss=0.486456 | Turun=0.5000 | Stabil=0.0356 | Naik=0.4643
+Epoch  600 | Loss=0.481051 | Turun=0.4996 | Stabil=0.0359 | Naik=0.4645
+Epoch  625 | Loss=0.476212 | Turun=0.4960 | Stabil=0.0354 | Naik=0.4686
+Epoch  650 | Loss=0.471524 | Turun=0.4993 | Stabil=0.0361 | Naik=0.4646
+Epoch  675 | Loss=0.467209 | Turun=0.4944 | Stabil=0.0357 | Naik=0.4699
+Epoch  700 | Loss=0.463479 | Turun=0.5010 | Stabil=0.0359 | Naik=0.4631
+Epoch  725 | Loss=0.459307 | Turun=0.4935 | Stabil=0.0357 | Naik=0.4708
+Epoch  750 | Loss=0.455178 | Turun=0.5013 | Stabil=0.0359 | Naik=0.4628
+Epoch  775 | Loss=0.451328 | Turun=0.4934 | Stabil=0.0357 | Naik=0.4709
+Epoch  800 | Loss=0.446351 | Turun=0.5010 | Stabil=0.0361 | Naik=0.4629
+Epoch  825 | Loss=0.442413 | Turun=0.4932 | Stabil=0.0357 | Naik=0.4711
+Epoch  850 | Loss=0.438990 | Turun=0.5021 | Stabil=0.0361 | Naik=0.4618
+Epoch  875 | Loss=0.436031 | Turun=0.5016 | Stabil=0.0361 | Naik=0.4623
+Epoch  900 | Loss=0.432490 | Turun=0.4937 | Stabil=0.0358 | Naik=0.4705
+Epoch  925 | Loss=0.430089 | Turun=0.5039 | Stabil=0.0357 | Naik=0.4604
+Epoch  950 | Loss=0.426745 | Turun=0.4918 | Stabil=0.0358 | Naik=0.4724
+Epoch  975 | Loss=0.424676 | Turun=0.5036 | Stabil=0.0356 | Naik=0.4607
+Epoch 1000 | Loss=0.421448 | Turun=0.4924 | Stabil=0.0357 | Naik=0.4718
 
 ============================================================
 PREDIKSI
